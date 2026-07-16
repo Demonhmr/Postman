@@ -87,32 +87,24 @@ document.addEventListener('DOMContentLoaded', () => {
         const packageType = document.getElementById('calcPackage');
         const resultEl = document.getElementById('calcResult');
 
-        // Base prices per guest by event type
-        const eventPrices = {
-            'corporate':   { base: 35, mid: 65, max: 120 },
-            'conference':  { base: 35, mid: 65, max: 120 },
-            'wedding':      { base: 35, mid: 65, max: 120 },
-            'private':      { base: 35, mid: 65, max: 120 }
+        // Package data: flat price + max postcards included
+        const packages = {
+            'base': { price: 35000, maxPostcards: 100 },
+            'mid':  { price: 65000, maxPostcards: 250 },
+            'max':  { price: 120000, maxPostcards: 500 }
         };
-
-        // Package multipliers
-        const packageMult = { 'base': 1, 'mid': 1.85, 'max': 3.4 };
+        const extraPostcardPrice = 150; // ₽ per extra postcard beyond limit
 
         function recalc() {
-            const ev = eventType.value;
             const guests = parseInt(guestCount.value) || 50;
             const pkg = packageType.value;
 
             guestValue.textContent = guests;
 
-            // Base per-guest price for selected event type
-            const perGuest = eventPrices[ev] ? eventPrices[ev].base : 35;
-            // Package flat fee
-            const pkgKey = pkg === 'mid' ? 'mid' : (pkg === 'max' ? 'max' : 'base');
-            const pkgFlat = eventPrices[ev] ? eventPrices[ev][pkgKey] : 35;
-
-            // Formula: perGuest * guests + pkgFlat * 1000
-            const total = (perGuest * guests + pkgFlat) * 1000;
+            const pkgData = packages[pkg] || packages['base'];
+            // Each guest sends ~1 postcard; if exceeds package limit, add extra
+            const extraCards = Math.max(0, guests - pkgData.maxPostcards);
+            const total = pkgData.price + extraCards * extraPostcardPrice;
 
             resultEl.textContent = total.toLocaleString('ru-RU') + ' ₽';
         }
