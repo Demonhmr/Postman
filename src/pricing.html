@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цены — Мой почтальон</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='2' fill='white' stroke='%231A1A1A' stroke-width='2.5'/%3E%3Cpath d='M2 7l14 10L30 7' fill='none' stroke='%231A1A1A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+</head>
+<body>
+
+    <nav class="nav-pill">
+        <a href="index.html" class="nav-logo"><span>📮</span> Мой почтальон</a>
+        <div class="nav-links">
+            <a href="index.html#how" class="nav-link">Как это работает</a>
+            <a href="index.html#benefits" class="nav-link">Преимущества</a>
+            <a href="cases.html" class="nav-link">Кейсы</a>
+        </div>
+        <a href="index.html#contact" class="btn btn-primary nav-cta">Связаться</a>
+        <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </nav>
+
+    <div class="mobile-menu">
+        <button class="mobile-close">&times;</button>
+        <div class="mobile-links">
+            <a href="index.html" class="mobile-link">Главная</a>
+            <a href="index.html#how" class="mobile-link">Как это работает</a>
+            <a href="cases.html" class="mobile-link">Кейсы</a>
+            <a href="index.html#contact" class="mobile-link" style="color: var(--c-primary);">Связаться</a>
+        </div>
+    </div>
+
+    <!-- Pricing Hero -->
+    <section class="section-py" style="padding-top: 160px;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <div class="badge" style="background: var(--c-primary); color: white;">Цены</div>
+                <h2>Пакеты и <span style="color: var(--c-primary);">услуги</span></h2>
+                <p>Прозрачные цены без скрытых платежей. Всё включено «под ключ».</p>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="pricing-title">📮 Базовый</h3>
+                    <div class="pricing-price">35 000 ₽<small>/мероприятие</small></div>
+                    <ul class="pricing-features">
+                        <li>До 100 открыток</li>
+                        <li>Стойка «Почтовый офис»</li>
+                        <li>Один дизайнерский шаблон</li>
+                        <li>Марки и отправка по РФ</li>
+                        <li>1 ведущий на стойке</li>
+                    </ul>
+                    <a href="index.html#contact" class="btn btn-outline" style="width: 100%;">Выбрать</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">🔥 Популярный</div>
+                    <h3 class="pricing-title">💌 Средний</h3>
+                    <div class="pricing-price">65 000 ₽<small>/мероприятие</small></div>
+                    <ul class="pricing-features">
+                        <li>До 250 открыток</li>
+                        <li>Стойка «Почтовый офис» +</li>
+                        <li>Два дизайнерских шаблона</li>
+                        <li>Марки и отправка по миру</li>
+                        <li>2 ведущих на стойке</li>
+                        <li>Брендирование стойки</li>
+                    </ul>
+                    <a href="index.html#contact" class="btn btn-primary" style="width: 100%;">Выбрать</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="pricing-title">🎁 Максимум</h3>
+                    <div class="pricing-price">120 000 ₽<small>/мероприятие</small></div>
+                    <ul class="pricing-features">
+                        <li>До 500 открыток</li>
+                        <li>Премиум-стойка с LED</li>
+                        <li>Индивидуальный дизайн</li>
+                        <li>Отправка по всему миру</li>
+                        <li>3 ведущих + фотозона</li>
+                        <li>Отчёт об отправках</li>
+                        <li>Эксклюзивные марки</li>
+                    </ul>
+                    <a href="index.html#contact" class="btn btn-outline" style="width: 100%;">Выбрать</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Table -->
+    <section class="section-py" style="background: #FFF8E1;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <h2>Сравнение <span style="color: var(--c-primary);">пакетов</span></h2>
+            </div>
+            <div style="overflow-x: auto;">
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>Услуга</th>
+                            <th>Базовый<br>35 000 ₽</th>
+                            <th>Средний<br>65 000 ₽</th>
+                            <th>Максимум<br>120 000 ₽</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="price-row">
+                            <td>Стоимость</td>
+                            <td>35 000 ₽</td>
+                            <td>65 000 ₽</td>
+                            <td>120 000 ₽</td>
+                        </tr>
+                        <tr>
+                            <td>Количество открыток</td>
+                            <td>До 100</td>
+                            <td>До 250</td>
+                            <td>До 500</td>
+                        </tr>
+                        <tr>
+                            <td>Дизайнерские шаблоны</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>Индивид.</td>
+                        </tr>
+                        <tr>
+                            <td>Брендирование стойки</td>
+                            <td class="cross">—</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Отправка по России</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Отправка за рубеж</td>
+                            <td class="cross">—</td>
+                            <td class="check">✓</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Ведущие на стойке</td>
+                            <td>1</td>
+                            <td>2</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Премиум-стойка с LED</td>
+                            <td class="cross">—</td>
+                            <td class="cross">—</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Фотозона</td>
+                            <td class="cross">—</td>
+                            <td class="cross">—</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Отчёт об отправках</td>
+                            <td class="cross">—</td>
+                            <td class="cross">—</td>
+                            <td class="check">✓</td>
+                        </tr>
+                        <tr>
+                            <td>Эксклюзивные марки</td>
+                            <td class="cross">—</td>
+                            <td class="cross">—</td>
+                            <td class="check">✓</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extra Services -->
+    <section class="section-py">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 40px;">
+                <div class="badge" style="background: var(--c-secondary); color: white;">Доп. услуги</div>
+                <h2>Дополнительные <span style="color: var(--c-primary);">услуги</span></h2>
+            </div>
+            <div class="extra-services">
+                <div class="extra-service">
+                    <span class="extra-service-icon">📸</span>
+                    <div>
+                        <h4>Фотооткрытки</h4>
+                        <p>Печать фото гостей на открытках</p>
+                    </div>
+                    <div class="extra-service-price">+15 000 ₽</div>
+                </div>
+                <div class="extra-service">
+                    <span class="extra-service-icon">🎨</span>
+                    <div>
+                        <h4>Индивид. дизайн</h4>
+                        <p>Разработка эксклюзивного шаблона</p>
+                    </div>
+                    <div class="extra-service-price">+10 000 ₽</div>
+                </div>
+                <div class="extra-service">
+                    <span class="extra-service-icon">🚚</span>
+                    <div>
+                        <h4>Логистика</h4>
+                        <p>Доставка стойки в другой город</p>
+                    </div>
+                    <div class="extra-service-price">от 5 000 ₽</div>
+                </div>
+                <div class="extra-service">
+                    <span class="extra-service-icon">📊</span>
+                    <div>
+                        <h4>Отчётность</h4>
+                        <p>Отчёт по отправленным открыткам</p>
+                    </div>
+                    <div class="extra-service-price">+5 000 ₽</div>
+                </div>
+                <div class="extra-service">
+                    <span class="extra-service-icon">✨</span>
+                    <div>
+                        <h4>Брендирование</h4>
+                        <p>Логотип и цвета на стойке и открытках</p>
+                    </div>
+                    <div class="extra-service-price">+8 000 ₽</div>
+                </div>
+                <div class="extra-service">
+                    <span class="extra-service-icon">💌</span>
+                    <div>
+                        <h4>Доп. открытки</h4>
+                        <p>Сверх лимита пакета (за штуку)</p>
+                    </div>
+                    <div class="extra-service-price">150 ₽/шт</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator" class="section-py" style="background: #E8F5E9;">
+        <div class="container">
+            <div class="text-center" style="margin-bottom: 60px;">
+                <div class="badge" style="background: var(--c-green);">Калькулятор</div>
+                <h2>Рассчитайте <span style="color: var(--c-primary);">стоимость</span></h2>
+                <p>Тип мероприятия × количество гостей × пакет = расчёт.</p>
+            </div>
+            <div class="calculator" id="costCalculator">
+                <div class="calc-row">
+                    <label class="calc-label" for="calcEventType">Тип мероприятия</label>
+                    <select class="calc-select" id="calcEventType">
+                        <option value="corporate">Корпоратив</option>
+                        <option value="conference">Конференция</option>
+                        <option value="wedding">Свадьба</option>
+                        <option value="private">Частное мероприятие</option>
+                    </select>
+                </div>
+                <div class="calc-row">
+                    <label class="calc-label" for="calcGuestCount">Количество гостей: <span class="calc-value" id="calcGuestValue">100</span></label>
+                    <div class="calc-range-wrap">
+                        <input type="range" class="calc-range" id="calcGuestCount" min="10" max="500" value="100" step="10">
+                    </div>
+                </div>
+                <div class="calc-row">
+                    <label class="calc-label" for="calcPackage">Пакет</label>
+                    <select class="calc-select" id="calcPackage">
+                        <option value="base">Базовый — 35 000 ₽</option>
+                        <option value="mid">Средний — 65 000 ₽</option>
+                        <option value="max">Максимум — 120 000 ₽</option>
+                    </select>
+                </div>
+                <div class="calc-result">
+                    <div class="calc-result-label">Предварительная стоимость</div>
+                    <div class="calc-result-value" id="calcResult">0 ₽</div>
+                    <p class="calc-hint">Финальная стоимость зависит от логистики, дизайна и доп. услуг. Расчёт носит ориентировочный характер.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-py" style="background: #FFECB3;">
+        <div class="container text-center">
+            <h2>Готовы <span style="color: var(--c-primary);">начать?</span></h2>
+            <p style="margin-bottom: 40px;">Оставьте заявку — обсудим детали и подберём пакет.</p>
+            <a href="index.html#contact" class="btn btn-primary">Оставить заявку →</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-flex">
+            <div class="footer-card">
+                <div class="footer-card-header">
+                    <div style="font-weight: 800; font-size: 1rem;">📮 Отправка</div>
+                    <div class="sticker-stamp">✈️</div>
+                </div>
+                <img src="assets/images/postcard-1_web.jpg" alt="Открытка" class="footer-postcard" loading="lazy">
+            </div>
+            <div class="footer-content">
+                <div style="font-weight: 900; font-size: 2rem; margin-bottom: 10px;">📮 Мой почтальон</div>
+                <div style="margin-bottom: 20px; font-weight: 700; font-size: 1.1rem;">
+                    <a href="tel:+79029926066" style="color: white; margin-right: 20px;">📞 +7 902 992-60-66</a>
+                    <a href="mailto:info@MyPostman.ru" style="color: var(--c-primary);">✉️ info@MyPostman.ru</a>
+                </div>
+                <p style="color: white; opacity: 0.5;">© 2026 Мой почтальон. Эмоции, которые путешествуют.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
