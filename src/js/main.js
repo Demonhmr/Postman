@@ -42,15 +42,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function toggleMenu() {
         if (!mobileMenu) return;
-        mobileMenu.classList.toggle('active');
-        document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        const isActive = mobileMenu.classList.toggle('active');
+        document.body.style.overflow = isActive ? 'hidden' : '';
+        if (hamburger) hamburger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
     }
 
-    if (hamburger) hamburger.addEventListener('click', toggleMenu);
-    if (mobileClose) mobileClose.addEventListener('click', toggleMenu);
+    if (hamburger) {
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-controls', 'mobileMenu');
+        hamburger.addEventListener('click', toggleMenu);
+    }
+    if (mobileMenu) mobileMenu.id = 'mobileMenu';
+    if (mobileClose) {
+        mobileClose.setAttribute('aria-label', 'Закрыть меню');
+        mobileClose.addEventListener('click', toggleMenu);
+    }
     mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
 
-    // 4. FAQ Accordion Logic
+    // 4. FAQ Accordion Logic (keyboard accessible)
     const faqItems = document.querySelectorAll('.faq-item');
 
     faqItems.forEach(item => {
@@ -58,21 +67,43 @@ document.addEventListener('DOMContentLoaded', () => {
         const answer = item.querySelector('.faq-answer');
 
         if (question && answer) {
-            question.addEventListener('click', () => {
+            // Ensure button semantics
+            question.setAttribute('aria-expanded', 'false');
+            if (answer.id) {
+                question.setAttribute('aria-controls', answer.id);
+            } else {
+                answer.id = 'faq-answer-' + Math.random().toString(36).substr(2, 9);
+                question.setAttribute('aria-controls', answer.id);
+            }
+            answer.setAttribute('role', 'region');
+
+            function toggleFaq() {
                 const isActive = item.classList.contains('active');
                 faqItems.forEach(otherItem => {
                     if (otherItem !== item) {
                         otherItem.classList.remove('active');
                         const otherAnswer = otherItem.querySelector('.faq-answer');
+                        const otherQuestion = otherItem.querySelector('.faq-question');
                         if (otherAnswer) otherAnswer.style.maxHeight = null;
+                        if (otherQuestion) otherQuestion.setAttribute('aria-expanded', 'false');
                     }
                 });
 
                 item.classList.toggle('active');
                 if (item.classList.contains('active')) {
                     answer.style.maxHeight = answer.scrollHeight + 'px';
+                    question.setAttribute('aria-expanded', 'true');
                 } else {
                     answer.style.maxHeight = null;
+                    question.setAttribute('aria-expanded', 'false');
+                }
+            }
+
+            question.addEventListener('click', toggleFaq);
+            question.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleFaq();
                 }
             });
         }
@@ -116,34 +147,53 @@ document.addEventListener('DOMContentLoaded', () => {
         recalc();
     }
 
-    // 6. Contact Form
+    // 6. Contact Form (POST, honeypot, error handling)
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.onsubmit = function (e) {
             e.preventDefault();
-            try {
-                const formData = new FormData(contactForm);
-                const name = formData.get('name');
-                const email = formData.get('email');
-                const message = formData.get('message');
 
-                const webhookUrl = `https://novak.planfix.ru/webhook/get/mypostman?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&message=${encodeURIComponent(message)}`;
+            const formData = new FormData(contactForm);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const message = formData.get('message');
+            const website = formData.get('website'); // honeypot
 
-                const img = new Image();
-                img.src = webhookUrl;
+            // Honeypot: if filled, silently "succeed" without sending
+            if (website) {
+                contactForm.innerHTML = '<div style="text-align: center; padding: 40px;"><div style="font-size: 3rem; margin-bottom: 20px;">🎉</div><h3>Спасибо!</h3><p>Мы получили вашу заявку и скоро свяжемся с вами.</p></div>';
+                return;
+            }
 
-                fetch(webhookUrl, { mode: 'no-cors' })
-                    .catch(err => console.error('Webhook fetch error:', err));
+            const webhookUrl = 'https://novak.planfix.ru/webhook/get/mypostman';
+            const payload = new URLSearchParams({ name, email, message });
 
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Отправка...';
+            }
+
+            fetch(webhookUrl, {
+                method: 'POST',
+                body: payload,
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('Webhook failed');
                 if (typeof ym === 'function') {
                     ym(106592020, 'reachGoal', 'lead');
                 }
-
                 contactForm.innerHTML = '<div style="text-align: center; padding: 40px;"><div style="font-size: 3rem; margin-bottom: 20px;">🎉</div><h3>Спасибо!</h3><p>Мы получили вашу заявку и скоро свяжемся с вами.</p></div>';
-            } catch (error) {
-                console.error('Critical form error:', error);
-                alert('Произошла ошибка при отправке. Пожалуйста, попробуйте позже.');
-            }
+            })
+            .catch(err => {
+                console.error('Webhook error:', err);
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Отправить';
+                }
+                alert('Произошла ошибка при отправке. Пожалуйста, позвоните нам: +7 902 992-60-66');
+            });
         };
     }
 });
